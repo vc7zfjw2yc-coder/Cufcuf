@@ -23,10 +23,21 @@ jobs:
       - name: Açılış denemesi
         shell: pwsh
         run: |
-          $p = Start-Process pc/dist/win-unpacked/*.exe -PassThru
-          Start-Sleep 12
-          if ($p.HasExited) { throw "Uygulama hemen kapandi: $($p.ExitCode)" }
-          $p.Refresh(); "Pencere: $($p.MainWindowTitle)"
-          Stop-Process -Id $p.Id -Force
+          $exe = (Resolve-Path pc/dist/CufCufOyun.exe).Path
+          "Boyut MB: $([math]::Round((Get-Item $exe).Length / 1MB))"
+          Start-Process -FilePath $exe
+          $w = $null
+          foreach ($i in 1..45) {
+            Start-Sleep 2
+            $w = Get-Process | Where-Object { $_.MainWindowTitle -like '*uf Oyun*' } | Select-Object -First 1
+            if ($w) { break }
+          }
+          if (-not $w) { throw "Oyun penceresi acilmadi" }
+          Start-Sleep 5
+          $w.Refresh()
+          if ($w.HasExited) { throw "Oyun acilip kapandi" }
+          "Pencere acildi: $($w.MainWindowTitle)"
+          Get-Process -Name $w.ProcessName | Stop-Process -Force
+          exit 0
       - uses: actions/upload-artifact@v4
         with: { name: CufCufOyun-PC, path: pc/dist/CufCufOyun.exe }
