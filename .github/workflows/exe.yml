@@ -1,0 +1,32 @@
+name: PC
+on:
+  push:
+    branches: [main]
+    paths: ['pc/**', 'app/src/main/assets/**', '.github/workflows/exe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exe:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: cp app/src/main/assets/index.html pc/index.html
+      - run: npm install
+        working-directory: pc
+      - run: npx electron-builder --win portable --publish never
+        working-directory: pc
+      - name: Açılış denemesi
+        shell: pwsh
+        run: |
+          $p = Start-Process pc/dist/win-unpacked/*.exe -PassThru
+          Start-Sleep 12
+          if ($p.HasExited) { throw "Uygulama hemen kapandi: $($p.ExitCode)" }
+          $p.Refresh(); "Pencere: $($p.MainWindowTitle)"
+          Stop-Process -Id $p.Id -Force
+      - uses: actions/upload-artifact@v4
+        with: { name: CufCufOyun-PC, path: pc/dist/CufCufOyun.exe }
