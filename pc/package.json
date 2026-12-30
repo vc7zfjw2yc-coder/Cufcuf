@@ -1,14 +1,14 @@
 {
   "name": "cufcuf-oyun",
   "productName": "Çuf Çuf Oyun",
-  "version": "1.1.0",
-  "description": "Çocuklar için 20 mini oyun",
+  "version": "1.2.0",
+  "description": "Çocuklar için 32 mini oyun",
   "author": "Ali Kıyak",
   "main": "main.js",
   "devDependencies": { "electron": "33.2.1", "electron-builder": "25.1.8" },
   "build": {
     "appId": "com.alikiyak.cufcuf",
-    "files": ["main.js", "index.html", "icon.png"],
+    "files": ["main.js", "preload.js", "index.html", "icon.png"],
     "electronLanguages": ["tr", "en-US"],
     "win": { "target": [{ "target": "portable", "arch": ["x64"] }], "icon": "icon.png" },
     "portable": { "artifactName": "CufCufOyun.exe" }

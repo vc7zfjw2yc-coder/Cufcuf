@@ -18,6 +18,10 @@ jobs:
       - run: cp app/src/main/assets/index.html pc/index.html
       - run: npm install
         working-directory: pc
+      - name: Kilit denemesi
+        shell: bash
+        working-directory: pc
+        run: npx electron kilit-test.js 2>&1 | tee kilit.txt; grep -q "KILIT TESTI GECTI" kilit.txt
       - run: npx electron-builder --win portable --publish never
         working-directory: pc
       - name: Açılış denemesi
