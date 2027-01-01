@@ -1,8 +1,8 @@
 {
   "name": "cufcuf-oyun",
   "productName": "Çuf Çuf Oyun",
-  "version": "1.2.0",
-  "description": "Çocuklar için 32 mini oyun",
+  "version": "1.3.0",
+  "description": "Çocuklar için 55 mini oyun",
   "author": "Ali Kıyak",
   "main": "main.js",
   "devDependencies": { "electron": "33.2.1", "electron-builder": "25.1.8" },
